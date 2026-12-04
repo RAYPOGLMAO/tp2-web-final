@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>StudentWeb</display-name>
+
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <!-- /students -> students.jsp -->
+  <servlet>
+    <servlet-name>StudentsPage</servlet-name>
+    <jsp-file>/students.jsp</jsp-file>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>StudentsPage</servlet-name>
+    <url-pattern>/students</url-pattern>
+  </servlet-mapping>
+
+  <!-- unknown URL -> custom 404 page -->
+  <error-page>
+    <error-code>404</error-code>
+    <location>/error404.jsp</location>
+  </error-page>
+
+</web-app>
